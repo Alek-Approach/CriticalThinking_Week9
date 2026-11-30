@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiry & Reasoning Day · Approach ISC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14284b; --navy-2:#1f3a66; --gold:#c9a227; --gold-soft:#f3e7bf;
+  --paper:#ffffff; --bg:#f2f4f8; --ink:#1b2333; --muted:#5a6478; --line:#d6dbe5;
+  --ok:#2e7d4f;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--navy-2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header.top{background:var(--navy);color:#fff;border-bottom:5px solid var(--gold)}
+.top-inner{max-width:960px;margin:0 auto;padding:28px 20px 0}
+.brand{font-size:.9rem;color:var(--gold-soft);letter-spacing:.02em}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:6px 0 4px}
+.sub{color:#c8d2e6;margin:0 0 20px;max-width:60ch}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:#c8d2e6;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:700;font-size:.95rem}
+nav.tabs a span{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:rgba(255,255,255,.12);margin-right:6px;font-size:.85em}
+nav.tabs a[aria-current="page"]{background:var(--bg);color:var(--navy)}
+nav.tabs a[aria-current="page"] span{background:var(--gold);color:var(--navy)}
+
+main{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+section.handout{display:none}
+section.handout.active{display:block}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px clamp(18px,4vw,40px);margin-bottom:24px}
+h2{font-family:var(--serif);font-size:1.9rem;color:var(--navy);margin:0 0 4px;line-height:1.2}
+h3{font-family:var(--serif);font-size:1.35rem;color:var(--navy);margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+h3:first-child{margin-top:0}
+h4{margin:0 0 6px;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 8px;max-width:70ch}
+p{max-width:72ch}
+
+/* Inquiry cycle */
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+.cycle div{border:2px solid var(--navy);border-radius:10px;padding:14px;position:relative}
+.cycle div::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:12px;background:var(--gold);color:var(--navy);font-weight:700;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.cycle strong{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--navy);margin-top:4px}
+.cycle p{margin:6px 0 0;font-size:.95rem}
+.note{background:var(--gold-soft);border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.note p{margin:4px 0}
+
+.lang{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lang div{background:var(--bg);border-radius:8px;padding:14px 16px}
+.lang ul{margin:0;padding-left:18px}
+.lang li{margin:4px 0}
+.lang em{color:var(--muted);font-size:.9em}
+
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.tablewrap{overflow-x:auto}
+
+.rank{display:grid;gap:8px;margin:12px 0}
+.rank label{display:flex;align-items:center;gap:12px;background:var(--bg);padding:10px 12px;border-radius:8px}
+select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+
+/* Job cards */
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.job{border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:10px;padding:16px 18px;background:#fff;display:flex;flex-direction:column}
+.job h4{font-family:var(--serif);font-size:1.2rem}
+.job ol{margin:0 0 12px;padding-left:20px;flex:1}
+.job li{margin:6px 0}
+.job li.hidden{display:none}
+.job .row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:6px;padding:7px 14px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+button.primary{background:var(--navy);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.answer{margin-top:10px;padding:8px 12px;background:var(--gold-soft);border-radius:6px;font-weight:700;display:none}
+.answer.show{display:block}
+
+/* Ladders */
+.ladders{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ladder{display:flex;flex-direction:column-reverse;gap:6px}
+.ladder .rung{padding:9px 12px;border-radius:6px;background:var(--bg);border-left:4px solid var(--navy-2);font-weight:700}
+.ladder .rung:nth-child(2){margin-left:8px}
+.ladder .rung:nth-child(3){margin-left:16px}
+.ladder .rung:nth-child(4){margin-left:24px;background:var(--navy);color:#fff;border-left-color:var(--gold)}
+.ladder .base{background:#fff;border:2px dashed var(--navy-2);border-left-width:4px}
+.ladder small{display:block;font-weight:400;font-size:.75rem;opacity:.75}
+.ladder h4{order:10;margin-bottom:4px}
+.build{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.build label{font-size:.85rem;color:var(--muted)}
+
+input[type=text],textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#fbfcfe;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.field{margin:12px 0}
+.field label{display:block;font-weight:700;color:var(--navy);margin-bottom:4px}
+
+/* Case file */
+.casefile{background:#fffdf6;border:1px solid #e3d6a8;border-radius:4px 14px 4px 4px;padding:28px clamp(18px,4vw,40px);position:relative;box-shadow:6px 6px 0 var(--navy)}
+.casefile .stamp{position:absolute;top:18px;right:22px;transform:rotate(6deg);border:3px solid #a3262a;color:#a3262a;font-weight:700;padding:4px 10px;border-radius:4px;font-size:.9rem}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:flex-start}
+.facts input{margin-top:6px;width:18px;height:18px;accent-color:var(--navy)}
+.suspects{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:10px}
+.suspect{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff;position:relative}
+.suspect h4{font-family:var(--serif);font-size:1.2rem;display:flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.suspect p{margin:0 0 10px;font-size:.95rem}
+.suspect.out{opacity:.45}
+.suspect.out h4{text-decoration:line-through}
+.suspect button{font-size:.85rem;padding:4px 10px}
+
+/* Reflection */
+.qblock{border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;padding:16px 20px;margin:16px 0}
+.qblock h4{font-family:var(--serif);font-size:1.25rem}
+
+.teacher{border:2px solid #a3262a}
+.teacher h2{color:#a3262a}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.saved{color:var(--ok);font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+
+@media (max-width:760px){
+  .cycle,.lang,.ladders,.build{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .cycle,.lang,.ladders,.build{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  header.top nav,.tools,button{display:none!important}
+  body{background:#fff}
+  .sheet,.casefile{border:none;box-shadow:none;padding:0}
+  section.handout{display:block!important;page-break-after:always}
+  section#teacher{display:none!important}
+  .answer{display:none!important}
+  .job li.hidden{display:list-item}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Approach International Student Center</div>
+    <h1>Inquiry & Reasoning Day</h1>
+    <p class="sub">Ask better questions, reason with evidence, and change your mind when the evidence changes.</p>
+    <nav class="tabs" aria-label="Handouts">
+      <a href="#a"><span>A</span>Toolkit</a>
+      <a href="#b"><span>B</span>Figure Me Out</a>
+      <a href="#c"><span>C</span>Climb the Mountain</a>
+      <a href="#d"><span>D</span>The Silverpoint Museum</a>
+      <a href="#e"><span>E</span>Reflection</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ A ============ -->
+<section class="handout" id="a">
+  <div class="sheet">
+    <h2>Handout A: Inquiry, Reasoning & Judging Sources</h2>
+    <p class="lead">Your toolkit for the whole day. Part 1: the inquiry cycle. Part 2: reasoning language. Part 3: how to judge a source.</p>
+
+    <h3>Part 1: The inquiry cycle</h3>
+    <div class="cycle">
+      <div><strong>Question</strong><p>Ask something you genuinely don’t know the answer to. Good questions are open, not closed.</p></div>
+      <div><strong>Research</strong><p>Gather information: ask, observe, read, test. Collect more than one source.</p></div>
+      <div><strong>Analyze</strong><p>Weigh the evidence. What does it suggest? What doesn’t fit?</p></div>
+      <div><strong>Conclude</strong><p>Reach a conclusion you can defend, then let it raise your next question.</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>Open vs. closed questions</strong></p>
+      <p><strong>Closed</strong> = one-word / yes-no answer (“Is it red?”). <strong>Open</strong> = invites explanation (“What makes it look that way?”).</p>
+      <p>Detectives use closed questions to <strong>test</strong> an idea, and open questions to <strong>explore</strong>. You need both.</p>
+    </div>
+
+    <h3>Part 2: Reasoning & probability language (B2)</h3>
+    <div class="lang">
+      <div>
+        <h4>Modals of deduction</h4>
+        <ul>
+          <li>It <strong>must</strong> be… <em>(almost certain: the evidence is strong)</em></li>
+          <li>It <strong>might / could / may</strong> be… <em>(it’s possible)</em></li>
+          <li>It <strong>can’t</strong> be… <em>(almost certain it’s NOT so)</em></li>
+          <li>She <strong>must have been</strong>… / He <strong>can’t have been</strong>… <em>(about the past)</em></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cause & effect</h4>
+        <ul>
+          <li>… because / since / as …</li>
+          <li>Therefore / So / As a result, …</li>
+          <li>This leads to / results in …</li>
+          <li>The reason is that …</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hedging (careful claims)</h4>
+        <ul>
+          <li>It’s likely / unlikely that…</li>
+          <li>The evidence suggests that…</li>
+          <li>Probably / Presumably, …</li>
+          <li>It seems / appears that…</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Part 3: Is this source any good?</h3>
+    <p>Before you trust information, run it through five quick questions. Use this in the mystery case and in your final project.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Test</th><th>Ask yourself…</th></tr></thead>
+      <tbody>
+        <tr><td>Who?</td><td>Who made this claim? Are they an expert, a witness, or a stranger with an opinion?</td></tr>
+        <tr><td>Evidence?</td><td>What is it based on: facts and data, or just a feeling?</td></tr>
+        <tr><td>Why?</td><td>Why did they say it? Could they gain something from you believing it?</td></tr>
+        <tr><td>When?</td><td>Is it up to date? Old information can be wrong now.</td></tr>
+        <tr><td>Agree?</td><td>Do other, independent sources say the same thing?</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 style="margin-top:22px">Quick practice</h4>
+    <p>Rank these sources on the same claim (<em>“This new phone has the best battery”</em>) from most reliable (1) to least reliable (4). Be ready to justify your ranking with the five tests above.</p>
+    <div class="rank" data-group="rank">
+      <label><select data-save="a-rank-a"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select> (a) The company’s own advert</label>
+      <label><select data-save="a-rank-b"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select> (b) A friend who owns one</label>
+      <label><select data-save="a-rank-c"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select> (c) A lab test comparing 10 phones</label>
+      <label><select data-save="a-rank-d"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select> (d) A review site paid by sellers</label>
+    </div>
+    <div class="field">
+      <label for="a-why">Our justification</label>
+      <textarea id="a-why" data-save="a-why" placeholder="Source (c) must be the most reliable because…"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="handout" id="b">
+  <div class="sheet">
+    <h2>Handout B: Figure Me Out</h2>
+    <p class="lead">Reveal one clue at a time. After each clue, reason out loud with modals: <em>She must…, He can’t…, They might…</em> Name the job and justify it with the clues before you check the answer.</p>
+  </div>
+  <div class="jobs" id="jobs"></div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="handout" id="c">
+  <div class="sheet">
+    <h2>Handout C: Climb the Mountain</h2>
+    <p class="lead">From the base word at the bottom, climb to the summit. Each step must be a stronger or more precise word, and your team must be able to explain the link. A step only counts if you can justify it.</p>
+    <div class="note"><p>Use the language of degree: <strong>stronger than…, more extreme than…, a type of…, the opposite of…</strong></p></div>
+
+    <div class="ladders">
+      <div class="ladder"><div class="rung base"><small>Base</small>happy</div><div class="rung">glad</div><div class="rung">delighted</div><div class="rung"><small>Summit</small>ecstatic</div><h4>Ladder 1: feelings</h4></div>
+      <div class="ladder"><div class="rung base"><small>Base</small>big</div><div class="rung">fair-sized</div><div class="rung">large</div><div class="rung"><small>Summit</small>enormous</div><h4>Ladder 2: size</h4></div>
+      <div class="ladder"><div class="rung base"><small>Base</small>mild</div><div class="rung">warm</div><div class="rung">hot</div><div class="rung"><small>Summit</small>scorching</div><h4>Ladder 3: heat</h4></div>
+      <div class="ladder"><div class="rung base"><small>Base</small>unsure</div><div class="rung">fairly sure</div><div class="rung">confident</div><div class="rung"><small>Summit</small>certain</div><h4>Ladder 4: certainty</h4></div>
+    </div>
+
+    <h3>Now your team’s ladder</h3>
+    <p>Choose a base word and build three justified steps. Be ready to defend every link.</p>
+    <div class="build">
+      <div><label for="c-1">Base</label><input type="text" id="c-1" data-save="c-1"></div>
+      <div><label for="c-2">Step 1</label><input type="text" id="c-2" data-save="c-2"></div>
+      <div><label for="c-3">Step 2</label><input type="text" id="c-3" data-save="c-3"></div>
+      <div><label for="c-4">Summit</label><input type="text" id="c-4" data-save="c-4"></div>
+    </div>
+    <div class="field">
+      <label for="c-why">Why each step is stronger</label>
+      <textarea id="c-why" data-save="c-why" style="min-height:120px"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D ============ -->
+<section class="handout" id="d">
+  <div class="casefile">
+    <div class="stamp">Case open</div>
+    <h2>Handout D: The Silverpoint Museum</h2>
+    <p class="lead" style="max-width:60ch">Last night, a small painting, <em>The Silver Fox</em>, vanished from the Silverpoint Museum between 7:00 and 8:00 PM. You are the detectives. Your teacher holds the solution.</p>
+    <div class="note"><p>You may ask the teacher <strong>only YES/NO questions</strong>, so choose them carefully. The best questions rule out several suspects at once.</p></div>
+
+    <h3>The facts</h3>
+    <p style="font-size:.95rem;color:var(--muted)">Tick each fact once your team has used it.</p>
+    <ul class="facts">
+      <li><input type="checkbox" data-save="d-f1" id="f1"><label for="f1">The painting was small enough to hide under a coat.</label></li>
+      <li><input type="checkbox" data-save="d-f2" id="f2"><label for="f2">It disappeared during the busy evening event, between 7:00 and 8:00 PM.</label></li>
+      <li><input type="checkbox" data-save="d-f3" id="f3"><label for="f3">The thief did NOT break any locks, so they had a reason to be inside.</label></li>
+      <li><input type="checkbox" data-save="d-f4" id="f4"><label for="f4">A single wet umbrella was left in the east hallway. It rained only after 7:30 PM.</label></li>
+      <li><input type="checkbox" data-save="d-f5" id="f5"><label for="f5">The alarm on the painting was switched off with a staff code at 7:20 PM.</label></li>
+      <li><input type="checkbox" data-save="d-f6" id="f6"><label for="f6">A guest reported seeing someone in a red scarf near the painting just before it vanished.</label></li>
+    </ul>
+
+    <h3>The suspects</h3>
+    <p style="font-size:.95rem;color:var(--muted)">Cross a suspect out when your evidence rules them out.</p>
+    <div class="suspects">
+      <div class="suspect" data-s="grey"><h4><span class="dot" style="background:#8a8f99"></span>Mr. Grey</h4><p>A museum guard. Has a staff code. Was on duty all evening. Says he never left the west wing.</p><button type="button">Rule out</button></div>
+      <div class="suspect" data-s="rose"><h4><span class="dot" style="background:#d4567a"></span>Dr. Rose</h4><p>An art historian and guest. Wore a red scarf. Arrived at 7:45 PM, after the rain began, with a wet umbrella.</p><button type="button">Rule out</button></div>
+      <div class="suspect" data-s="violet"><h4><span class="dot" style="background:#7a52b3"></span>Ms. Violet</h4><p>A museum manager. Has a staff code. Left the building at 7:15 PM for a dinner across town (receipt exists).</p><button type="button">Rule out</button></div>
+      <div class="suspect" data-s="black"><h4><span class="dot" style="background:#222"></span>Mr. Black</h4><p>A caterer. No staff code. Was inside all evening but stayed in the kitchen, with three colleagues who confirm it.</p><button type="button">Rule out</button></div>
+    </div>
+
+    <h3>Your accusation</h3>
+    <p style="font-size:.95rem;color:var(--muted)">Write this before the reveal.</p>
+    <div class="field"><label for="d-acc">We accuse</label><input type="text" id="d-acc" data-save="d-acc"></div>
+    <div class="field"><label for="d-ev">Our evidence and reasoning</label><textarea id="d-ev" data-save="d-ev" style="min-height:130px"></textarea></div>
+    <div class="field"><label for="d-q">The strongest single question we asked was</label><textarea id="d-q" data-save="d-q"></textarea></div>
+  </div>
+</section>
+
+<!-- ============ E ============ -->
+<section class="handout" id="e">
+  <div class="sheet">
+    <h2>Handout E: Inquiry Reflection (assessed)</h2>
+    <p class="lead">Today’s big idea: good thinkers change their minds when the evidence changes. Write about three questions you changed your mind about today, in any activity. Complete all three parts for each one.</p>
+    <div id="reflect"></div>
+    <div class="note">
+      <p><strong>Looking ahead</strong></p>
+      <p>Your final project will run a full inquiry cycle on a question you choose. Start noticing questions you genuinely can’t answer yet. One of them could be your project.</p>
+    </div>
+    <div class="tools">
+      <button type="button" class="primary" onclick="window.print()">Print / save as PDF</button>
+      <button type="button" id="clearAll">Clear all my answers</button>
+      <span class="saved" id="saved" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEACHER (open with #teacher) ============ -->
+<section class="handout" id="teacher">
+  <div class="sheet teacher">
+    <h2>Handout D: Teacher’s solution</h2>
+    <p class="lead">Not linked in the menu. Walk the class through this only after teams present their accusations.</p>
+    <p><strong>The thief is Dr. Rose.</strong></p>
+
+    <h3>How the evidence points to Dr. Rose</h3>
+    <ul>
+      <li>The thief needed a reason to be inside and did not force any lock. This is true of all four, so it alone rules out no one.</li>
+      <li><strong>Ms. Violet can’t be the thief:</strong> she left at 7:15 PM with a receipt across town, before the 7:20 alarm shut-off and the theft.</li>
+      <li><strong>Mr. Black can’t be the thief:</strong> three colleagues place him in the kitchen the whole time (an alibi from independent witnesses).</li>
+      <li>The wet umbrella and the rain (after 7:30) show the thief came in <strong>after</strong> 7:30. Mr. Grey was already on duty from the start and never brought in an umbrella, so the umbrella isn’t his.</li>
+      <li>Dr. Rose arrived at 7:45 (after the rain, with a wet umbrella, matching the east-hallway clue) <strong>and</strong> wore the red scarf the guest saw near the painting.</li>
+      <li>The alarm was off from 7:20 by a <strong>staff</strong> code. Dr. Rose has no staff code, so she had an accomplice, or the code-off at 7:20 was a separate error. Strong teams will spot this gap and ask about it. <em>Design choice: reward the question, and reveal that a guard friend switched it off as a “favour”, not knowing her plan.</em></li>
+    </ul>
+
+    <h3>Great YES/NO questions that crack it fast</h3>
+    <ul>
+      <li>“Did the thief enter the building after the rain started?” (YES: eliminates Grey and anyone already inside.)</li>
+      <li>“Did the thief have an alibi with independent witnesses?” (Points away from Black.)</li>
+      <li>“Was the thief a guest rather than staff?” (YES: narrows to Rose among those still possible.)</li>
+    </ul>
+    <div class="note"><p><strong>Teaching point:</strong> questions that eliminate several suspects at once are worth far more than questions about a single person. That is the heart of efficient inquiry.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>Approach International Student Center · Answers save in this browser only</footer>
+
+<script>
+/* ---------- data ---------- */
+const JOBS = [
+  {clues:["I often work very early, before most people wake up.","My hands are usually covered in flour.","People are happy when they smell my work.","I must finish before the shop opens."],a:"Baker"},
+  {clues:["I can’t be afraid of heights.","I wear a harness and a helmet every day.","I might repair things most people never see up close.","The wind can stop my work completely."],a:"Window cleaner (high-rise) / crane worker"},
+  {clues:["I must stay calm when others panic.","I might not sleep at night: my shifts change.","I have to know a lot about the human body.","People sometimes cry with relief when I arrive."],a:"Paramedic / nurse"},
+  {clues:["I can’t do my job without silence.","I might tell you to be quiet.","I know where everything is, in order.","I must protect very old and valuable things."],a:"Librarian"},
+  {clues:["I could travel to a different city every week.","I must smile even when I’m tired.","I can’t be afraid of flying.","Safety is the most important part of my job."],a:"Flight attendant"},
+  {clues:["I usually work outdoors, in all weather.","I must be patient: my work grows slowly.","I might talk to my plants!","People visit just to sit among my work."],a:"Gardener"}
+];
+
+/* ---------- storage ---------- */
+const KEY = "approach-inquiry-day";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { store = {}; }
+let t;
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+  const s = document.getElementById("saved");
+  s.textContent = "Saved";
+  clearTimeout(t); t = setTimeout(()=> s.textContent = "", 1500);
+}
+
+/* ---------- build job cards ---------- */
+const jobsEl = document.getElementById("jobs");
+JOBS.forEach((j,i)=>{
+  const card = document.createElement("article");
+  card.className = "job";
+  card.innerHTML = `<h4>Mystery job ${i+1}</h4>
+    <ol>${j.clues.map((c,k)=>`<li class="${k? 'hidden':''}">${c}</li>`).join("")}</ol>
+    <div class="field" style="margin:0 0 10px"><label for="b-${i}" style="font-size:.9rem">Our guess</label><input type="text" id="b-${i}" data-save="b-${i}" placeholder="She must be a…"></div>
+    <div class="row"><button type="button" class="primary next">Next clue</button><button type="button" class="reveal">Check answer</button></div>
+    <div class="answer">${j.a}</div>`;
+  const items = card.querySelectorAll("li");
+  const next = card.querySelector(".next");
+  let shown = 1;
+  next.onclick = ()=>{ if(shown < items.length){ items[shown].classList.remove("hidden"); shown++; } if(shown===items.length) next.disabled = true; };
+  card.querySelector(".reveal").onclick = e=>{
+    const a = card.querySelector(".answer");
+    a.classList.toggle("show");
+    e.target.textContent = a.classList.contains("show") ? "Hide answer" : "Check answer";
+  };
+  jobsEl.appendChild(card);
+});
+
+/* ---------- build reflection ---------- */
+const reflectEl = document.getElementById("reflect");
+[1,2,3].forEach(n=>{
+  reflectEl.insertAdjacentHTML("beforeend", `<div class="qblock"><h4>Question ${n}</h4>
+    <div class="field"><label for="e-${n}a">The question / what I first thought</label><textarea id="e-${n}a" data-save="e-${n}a"></textarea></div>
+    <div class="field"><label for="e-${n}b">What changed my mind (a clue, a classmate, a better question)</label><textarea id="e-${n}b" data-save="e-${n}b"></textarea></div>
+    <div class="field"><label for="e-${n}c">What I concluded</label><textarea id="e-${n}c" data-save="e-${n}c"></textarea></div></div>`);
+});
+
+/* ---------- wire up saved fields ---------- */
+document.querySelectorAll("[data-save]").forEach(el=>{
+  const k = el.dataset.save;
+  if(el.type === "checkbox"){ el.checked = !!store[k]; el.addEventListener("change",()=>{store[k]=el.checked;persist();}); }
+  else { if(store[k]!=null) el.value = store[k]; el.addEventListener("input",()=>{store[k]=el.value;persist();}); }
+});
+
+/* ---------- suspects ---------- */
+document.querySelectorAll(".suspect").forEach(s=>{
+  const k = "d-out-"+s.dataset.s, b = s.querySelector("button");
+  const set = on=>{ s.classList.toggle("out",on); b.textContent = on ? "Bring back" : "Rule out"; };
+  set(!!store[k]);
+  b.onclick = ()=>{ store[k] = !store[k]; set(store[k]); persist(); };
+});
+
+document.getElementById("clearAll").onclick = ()=>{
+  if(!confirm("Clear every answer on this page?")) return;
+  store = {}; try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+};
+
+/* ---------- tabs via hash ---------- */
+const ids = ["a","b","c","d","e","teacher"];
+function show(){
+  const h = location.hash.slice(1);
+  const id = ids.includes(h) ? h : "a";
+  document.querySelectorAll("section.handout").forEach(s=>s.classList.toggle("active", s.id===id));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.getAttribute("href")==="#"+id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
